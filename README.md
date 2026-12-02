@@ -5,7 +5,7 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 
 
-Sphere packing optimization in Lean. The library builds the recorded density class of sphere packing: a packing is recorded by the volume its spheres occupy in one cell and the volume of the cell, and the density is the ratio. It proves the densities of the square packing of circles (pi / 4), the simple cubic packing (pi / 6), and the face centred cubic packing (pi / (3 * sqrt 2)), with the cubic value below the face centred cubic value. It proves that the kissing number in dimension 1 is at most 2, and that at most 6 spheres touch in the recorded angular class in the plane. It states the optimal density class, the Cohn-Elkies bound class, the kissing number class, and the tetrahedra packing class as recorded schema forms with named parameters. No optimal density and no bench range kissing number is proved. Lean checks every theorem.
+Sphere packing optimization in Lean. The library builds the recorded density class of sphere packing: a packing is recorded by the volume its spheres occupy in one cell and the volume of the cell, and the density is the ratio. It proves the densities of the square packing of circles (pi / 4), the simple cubic packing (pi / 6), and the face centred cubic packing (pi / (3 * sqrt 2)), with the cubic value below the face centred cubic value. It proves that the kissing number in dimension 1 is at most 2, and that, as arithmetic, at most 6 spheres touch in the recorded angular class in the plane. It states the optimal density class, the Cohn-Elkies bound class, the kissing number class, and the tetrahedra packing class as recorded schema forms with named parameters. No optimal density and no bench range kissing number is proved. Lean checks every theorem.
 
 ## Part of Physics in Lean
 
@@ -40,7 +40,7 @@ Ten named theorems, all inside the axiom allowlist. Each one depends on exactly 
 - `fcc_density` in [lean/PackingOptimization.lean](lean/PackingOptimization.lean): the face centred cubic packing of spheres of radius r has density pi / (3 * sqrt 2). The radius is positive, a hypothesis of the theorem. This is the Kepler value. The theorem computes the value. It does not prove optimality.
 - `cubic_lt_fcc` in [lean/PackingOptimization.lean](lean/PackingOptimization.lean): the simple cubic density is below the face centred cubic density, pi / 6 < pi / (3 * sqrt 2).
 - `kissing_one_dim` in [lean/PackingOptimization.lean](lean/PackingOptimization.lean): a finite set of points on the line, each at distance exactly 2 from the centre, has at most 2 points. The distance fact is a hypothesis of the theorem, one line per point of the set. This is the upper half of the dimension 1 kissing number.
-- `kissing_plane_recorded` in [lean/PackingOptimization.lean](lean/PackingOptimization.lean): in the recorded angular class in the plane, at most 6 spheres touch. The angle budget, n times pi / 3 at most 2 * pi, is a hypothesis of the theorem. The geometry that gives the angle bound is a GAP item.
+- `kissing_plane_recorded` in [lean/PackingOptimization.lean](lean/PackingOptimization.lean): arithmetic: in the recorded angular class in the plane, at most 6 spheres touch. The angle budget, n times pi / 3 at most 2 * pi, is a hypothesis of the theorem. The geometry that gives the angle bound is a GAP item.
 
 Four statements sit in the same file, stated and not proved:
 
